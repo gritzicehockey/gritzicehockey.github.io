@@ -558,7 +558,7 @@ function renderTraining(){
   const order=['월','화','수','목','금','토','일'];
   const td=ymd(today),fmd=s=>{const d=parseYmd(s);return (d.getMonth()+1)+'/'+d.getDate()};
   const rows=[...S.training].filter(t=>!t.until).sort((a,b)=>order.indexOf(a.day)-order.indexOf(b.day)||String(a.time).localeCompare(String(b.time)));
-  el.innerHTML=`<table class="tr stack"><thead><tr><th>요일</th><th>시간</th><th>장소</th><th>내용</th></tr></thead><tbody>${rows.map(t=>`<tr data-id="${esc(t.id)}" data-kind="training"><td class="day1" data-l="요일">${esc(t.day)}</td><td class="tm" data-l="시간">${esc(t.time)}</td><td data-l="장소">${esc(t.place||'하남 ICEBOX')}</td><td data-l="내용">${esc(t.note)}${t.until?` <span class="per">(~${fmd(t.until)})</span>`:t.start&&t.start>td?` <span class="per new">(${fmd(t.start)}부터)</span>`:''}</td></tr>`).join('')}</tbody></table>`;
+  el.innerHTML=`<table class="tr stack"><thead><tr><th>요일</th><th>시간</th><th>장소</th><th>내용</th></tr></thead><tbody>${rows.map(t=>`<tr data-id="${esc(t.id)}" data-kind="training"><td class="day1" data-l="요일">${esc(t.day)}</td><td class="tm" data-l="시간">${esc(t.time)}</td><td data-l="장소">${esc(t.place||'하남 ICEBOX')}</td><td data-l="내용">${esc(t.note)}${t.until?` <span class="per">(~${fmd(t.until)})</span>`:''}</td></tr>`).join('')}</tbody></table>`;
 }
 const resOf=n=>{const a=parseInt(n.us),b=parseInt(n.them);if(isNaN(a)||isNaN(b))return null;return a>b?['W','승']:a<b?['L','패']:['D','무']};
 const scoreHtml=n=>{if(Array.isArray(n.games)&&n.games.length){const rs=n.games.map(resOf),w=rs.filter(r=>r&&r[0]==='W').length,l=rs.filter(r=>r&&r[0]==='L').length,d=rs.filter(r=>r&&r[0]==='D').length;
